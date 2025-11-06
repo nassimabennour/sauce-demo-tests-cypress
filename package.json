@@ -9,6 +9,9 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-cypress": "^5.1.1",
     "eslint-plugin-prettier": "^5.5.4",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.0.0",
+    "mochawesome-report-generator": "^6.3.2",
     "prettier": "^3.6.2"
   },
   "name": "sauce-demo-tests-cypress",
@@ -182,7 +185,9 @@
     "yauzl": "^2.10.0"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --browser chrome --headless"
   },
   "repository": {
     "type": "git",
