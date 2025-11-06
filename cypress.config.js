@@ -1,8 +1,12 @@
 // cypress.config.js
 const { defineConfig } = require('cypress');
 const createBundler = require('@bahmutov/cypress-esbuild-preprocessor');
-const { addCucumberPreprocessorPlugin } = require('@badeball/cypress-cucumber-preprocessor');
-const createEsbuildPlugin = require('@badeball/cypress-cucumber-preprocessor/esbuild');
+const {
+  addCucumberPreprocessorPlugin,
+} = require('@badeball/cypress-cucumber-preprocessor');
+const {
+  createEsbuildPlugin,
+} = require('@badeball/cypress-cucumber-preprocessor/esbuild');
 
 module.exports = defineConfig({
   e2e: {
@@ -14,9 +18,14 @@ module.exports = defineConfig({
     retries: { runMode: 1, openMode: 0 },
     defaultCommandTimeout: 8000,
     pageLoadTimeout: 60000,
-    reporter: 'junit',
-    reporterOptions: { mochaFile: 'results/junit-[hash].xml', toConsole: true },
 
+    reporter: 'mochawesome',
+    reporterOptions: {
+      reportDir: 'cypress/reports/mochawesome',
+      overwrite: false,
+      html: false,
+      json: true,
+    },
     setupNodeEvents: async (on, config) => {
       await addCucumberPreprocessorPlugin(on, config);
       on(
